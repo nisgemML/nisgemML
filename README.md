@@ -1,6 +1,6 @@
 ### Nishant Gemawat
 
-Senior software engineer with 14+ years of experience, the recent ones in financial services. I'm currently on quantitative investment platform infrastructure at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley. I work in C++, C# and Python on Linux and Windows.
+Senior software engineer with 14+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley(via TCS). I work in C++, C# and Python on Linux and Windows.
 
 The six pinned repositories form one trading pipeline, from bytes on the wire to a research question:
 
@@ -29,7 +29,7 @@ Every repository documents the bugs I found in my own work, how each was caught,
 
 #### Background
 
-M.S. in Computer Science, Texas A&M University–Commerce · Post-Graduate Certificate in AI/ML, Purdue University. Earlier work spans payments (Worldpay), where I built a C++ serial-comms subsystem called from .NET that removed ~300 ms garbage-collection latency spikes from card-terminal processing, plus enterprise systems at Dell, eBay and FedEx.
+M.S. in Computer Science, Texas A&M University–Commerce · Post-Graduate Certificate in AI/ML, Purdue University. Earlier work spans payments (Worldpay), where I built a C++ serial-comms subsystem called from .NET that removed ~300 ms garbage-collection latency spikes from card-terminal processing.
 
 #### Contact
 
