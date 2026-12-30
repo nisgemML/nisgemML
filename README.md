@@ -32,9 +32,16 @@ Companies publish their numbers weeks after a quarter ends, and sometimes correc
 
 ## A full NASDAQ day, replayed
 
+<a href="https://github.com/nisgemML/tick-to-trade/blob/main/docs/mm-study.md">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/maker-dark.svg">
+<img alt="Price move against a passive market maker within one second, for every dollar of spread it earned: MSFT $1.61, AAPL $1.42, TSLA $0.92." src="assets/maker-light.svg" width="100%">
+</picture>
+</a>
+
 [**tick-to-trade**](https://github.com/nisgemML/tick-to-trade) · C++20, Linux
 
-From network packets to order book to matching engine to trading decision, run on 423 million real messages. The engine picks the same resting order as NASDAQ in 99.76% of trades in AAPL, MSFT and TSLA, and all 503 differences have one known cause. A [market-making study](https://github.com/nisgemML/tick-to-trade/blob/main/docs/mm-study.md) on the same day shows how a passive trader loses its spread to better-informed ones.
+From network packets to order book to matching engine to trading decision, run on 423 million real messages. The engine picks the same resting order as NASDAQ in 99.76% of trades in AAPL, MSFT and TSLA, and all 503 differences have one known cause. The chart is from a [market-making study](https://github.com/nisgemML/tick-to-trade/blob/main/docs/mm-study.md) on the same day. In TSLA the spread did cover the first second, and the loss came later, from holding stock.
 
 ## The parts, built and tested on their own
 
