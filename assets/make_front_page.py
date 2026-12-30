@@ -65,7 +65,7 @@ def backtest(c):
     source = (HERE / "backtest-light.svg").read_text()
     lines = [[tuple(map(float, p.split(","))) for p in m.split()] for m in re.findall(r'points="([^"]+)"', source)]
     honest, naive = lines
-    w, h, left, right, top, bottom = 800, 402, 58, 190, 44, 34
+    w, h, left, right, top, bottom = 380, 246, 48, 104, 34, 28
     x0, x1 = honest[0][0], honest[-1][0]
     old = {int(v.replace("−", "-")): float(y) - 5 for y, v in re.findall(r'y="(\d+)"[^>]*text-anchor="end">([−\d]+)%', source)}
 
@@ -77,21 +77,21 @@ def backtest(c):
 
     def y(v):
         return top + (h - top - bottom) * (130 - v) / 185
-    out = [text(0, 20, "Total return of the same trading rule, 2012 to 2026", 18, c["ink"], 600, font=SANS)]
+    out = [text(0, 18, "Total return of one rule, 2012 to 2026", 16, c["ink"], 600, font=SANS)]
     for v in (-50, 0, 50, 100):
         out.append(rule(round(y(v), 1), w - left - right, c["ink"] if v == 0 else c["grid"], 1.4 if v == 0 else 1, left))
-        out.append(text(left - 10, round(y(v) + 5, 1), f"{v}%".replace("-", "−"), 16, c["muted"], 400, "end", SANS))
+        out.append(text(left - 6, round(y(v) + 5, 1), f"{v}%".replace("-", "−"), 14, c["muted"], 400, "end", SANS))
     for px, year in re.findall(r'x="(\d+)" y="420"[^>]*>(\d{4})<', source):
-        out.append(text(round(x(float(px)), 1), h - 8, year, 16, c["muted"], 400, "middle", SANS))
+        out.append(text(round(x(float(px)), 1), h - 6, year, 14, c["muted"], 400, "middle", SANS))
     for points, color in ((honest, c["good"]), (naive, c["bad"])):
         path = " ".join(f"{x(a):.1f},{y(value(b)):.1f}" for a, b in points)
-        out.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="2.6" stroke-linejoin="round"/>')
-    for points, color, big, small in ((naive, c["bad"], "+8.0% a year", "sees the future"),
-                                      (honest, c["good"], "0.0% a year", "honest data")):
+        out.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="1.8" stroke-linejoin="round"/>')
+    for points, color, big, small in ((naive, c["bad"], "+8.0% a yr", "sees the future"),
+                                      (honest, c["good"], "0.0% a yr", "honest data")):
         at = y(value(points[-1][1]))
-        out.append(f'<circle cx="{w - right}" cy="{at:.1f}" r="5" fill="{color}"/>')
-        out.append(text(w - right + 14, round(at + 5, 1), big, 25, color, 900))
-        out.append(text(w - right + 14, round(at + 29, 1), small, 17, c["muted"], 400, font=SANS))
+        out.append(f'<circle cx="{w - right}" cy="{at:.1f}" r="4" fill="{color}"/>')
+        out.append(text(w - right + 8, round(at + 5, 1), big, 18, color, 900))
+        out.append(text(w - right + 8, round(at + 23, 1), small, 13, c["muted"], 400, font=SANS))
     return w, h, out
 
 
@@ -111,12 +111,12 @@ def maker(c, values):
 
 
 def facts(c):
-    w, h, out = 380, 172, []
-    for i, (big, small) in enumerate((("213,331", "real trades checked"), ("503", "differences"), ("1", "cause behind all of them"))):
-        top = 56 * i
-        out += [rule(top, w, c["ink"] if i == 0 else c["grid"], 2 if i == 0 else 1),
-                text(0, top + 40, big, 34, c["good"], 900, spacing=-0.5),
-                text(150, top + 37, small, 17, c["ink"], 400, font=SANS)]
+    w, h = 800, 92
+    out = [rule(0, w, c["ink"], 2), rule(90, w, c["ink"], 1)]
+    for i, (big, small) in enumerate((("423 million", "real messages replayed"), ("213,331", "trades checked"),
+                                      ("503", "differences"), ("1", "cause behind all of them"))):
+        x = (0, 232, 420, 580)[i]
+        out += [text(x, 44, big, 36, c["good"], 900, spacing=-0.5), text(x, 72, small, 17, c["ink"], 400, font=SANS)]
     return w, h, out
 
 
@@ -127,10 +127,10 @@ def main() -> None:
             "masthead": masthead(c),
             "chart-backtest": backtest(c),
             "chart-maker": maker(c, values),
-            "facts-engine": facts(c),
+            "facts-lead": facts(c),
             "head-work": headline(["How I Work"], 32, 800, c),
-            "head-lead": headline(["Same Strategy, Same Stocks.", "One Could See the Future."], 47, 800, c),
-            "head-engine": headline(["An Engine That Agrees", "With NASDAQ", "99.76% of the Time"], 32, 380, c),
+            "head-lead": headline(["An Engine That Agrees With", "NASDAQ 99.76% of the Time"], 50, 800, c),
+            "head-backtest": headline(["Same Strategy, Same", "Stocks. One Could", "See the Future."], 32, 380, c),
             "head-maker": headline(["Market Making Looks", "Easy. Then the", "Price Moves."], 32, 380, c),
             "head-lob": headline(["The Bug That Took", "3.5 Milliseconds"], 28, 380, c),
             "head-queue": headline(["A Queue Tested by", "a Model Checker"], 28, 380, c),
