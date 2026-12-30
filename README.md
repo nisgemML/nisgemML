@@ -1,37 +1,54 @@
-### Nishant Gemawat
+# Nishant Gemawat
 
-Senior software engineer with 12+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley (via TCS). I work in C++, C# and Python on Linux and Windows.
+**I build trading and research systems in C++ and Python, and check them against the real thing.**
 
-Five of the pinned repositories form one trading pipeline, from bytes on the wire to a decision. The sixth, pit-research, is the research side in Python:
+12+ years in software, 7+ in financial services. Now at State Street Alpha Frontier, before that at Morgan Stanley (both via TCS). New York City area.
 
-```
- UDP multicast ──► ITCH decode ──► order book ──► matching ──► decision
- (gap recovery)    (C++ / FPGA)    (deep books)  (one thread)
-```
+[**LinkedIn**](https://www.linkedin.com/in/nishant-gemawat-206969118) &nbsp;·&nbsp; [**nisgem.ml@gmail.com**](mailto:nisgem.ml@gmail.com)
 
-| Repository | What it is | What it has been checked against |
+<table>
+<tr>
+<td align="center" width="50%"><h3>99.76%</h3>of 213,331 real NASDAQ trades: <a href="https://github.com/nisgemML/tick-to-trade">my matching engine</a> picks the same order as the exchange</td>
+<td align="center" width="50%"><h3>8.0% → 0.0% a year</h3>what a strategy seems to earn, and what is left once <a href="https://github.com/nisgemML/pit-research">my backtester</a> hides the future</td>
+</tr>
+<tr>
+<td align="center"><h3>309 ns</h3>median from order in to fill report out of <a href="https://github.com/nisgemML/lob-engine">my order book</a>, on a laptop</td>
+<td align="center"><h3>600,006 checks</h3>of <a href="https://github.com/nisgemML/fpga-itch-parser">my Verilog decoder</a> on real market data, with 0 failures</td>
+</tr>
+</table>
+
+## A backtest that can't cheat
+
+<a href="https://github.com/nisgemML/pit-research">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/backtest-dark.svg">
+<img alt="Cumulative return from 2012 to 2026 of one strategy on two versions of the same data. The version that sees filings too early gains 8.0% a year. The honest one ends where it started." src="assets/backtest-light.svg" width="100%">
+</picture>
+</a>
+
+[**pit-research**](https://github.com/nisgemML/pit-research) · Python, Polars, Numba, DuckDB
+
+Companies publish their numbers weeks after a quarter ends, and sometimes correct them later. Many backtests ignore that. This platform keeps both dates of every number in 67 quarters of SEC filings, and refuses a signal that uses one too early. It caught all 310 leaks I planted. I [published my predictions](https://github.com/nisgemML/pit-research/blob/main/docs/study.md#results) before the first run, and one was wrong by half.
+
+## A full NASDAQ day, replayed
+
+[**tick-to-trade**](https://github.com/nisgemML/tick-to-trade) · C++20, Linux
+
+From network packets to order book to matching engine to trading decision, run on 423 million real messages. The engine picks the same resting order as NASDAQ in 99.76% of trades in AAPL, MSFT and TSLA, and all 503 differences have one known cause. A [market-making study](https://github.com/nisgemML/tick-to-trade/blob/main/docs/mm-study.md) on the same day shows how a passive trader loses its spread to better-informed ones.
+
+## The parts, built and tested on their own
+
+| | What it is | Worth a look |
 |---|---|---|
-| [**tick-to-trade**](https://github.com/nisgemML/tick-to-trade) | End-to-end C++ pipeline: MoldUDP64 feed → ITCH 5.0 → matching engine → strategy | **A full NASDAQ main-venue day** (2020-01-30, 423M messages): the engine trades the same resting order as NASDAQ on **99.76% of 213,331 executions** in AAPL, MSFT and TSLA, and all 503 differences have one identified cause. The rebuilt books equal an independent reference at all 12 checkpoints. A [market-making study](https://github.com/nisgemML/tick-to-trade/blob/main/docs/mm-study.md) on the same day, with predictions committed first, shows a passive maker losing its spread to adverse selection on AAPL and MSFT |
-| [**lob-engine**](https://github.com/nisgemML/lob-engine) | Limit order book and matching engine: struct-of-arrays levels, AVX2 search, no allocation on the matching path | Fill-by-fill equality with a reference model on 5 × 1M random events under ASan/UBSan/TSan. Found and fixed an order-index collapse: cancel went from **3.5 ms to ~55 ns**, flat to 60,000 live orders. A new best price went from **2,968 ns to 30 ns** at 4,000 levels |
-| [**fpga-itch-parser**](https://github.com/nisgemML/fpga-itch-parser) | Synthesizable Verilog ITCH 5.0 decoder | **600,006 checks on real NASDAQ messages** against a third-party parser, 0 failures. 8/8 injected RTL bugs caught. Places and routes on a Lattice ECP5 at 137–141 MHz after two timing fixes (open-source flow, no board) |
-| [**mpsc-queue**](https://github.com/nisgemML/mpsc-queue) | Vyukov MPSC queue with a written memory-model proof | **Model-checked with GenMC** for up to 3 producers and 6 pushes; weakening any required ordering makes it fail. CI on x86-64 **and AArch64**. The seq_cst cost is measured, not assumed (8.8 → 20.6 ns per push). States plainly that the queue is *not* lock-free or linearizable |
-| [**udp-multicast-receiver**](https://github.com/nisgemML/udp-multicast-receiver) | MoldUDP64 receiver: gap detection, UDP re-request recovery, A/B line arbitration | ITCH layout pinned by test vectors typed from the spec. Recovers every message over real UDP on loopback with 10% loss. Detects the kernel silently clamping its receive buffer |
-| [**pit-research**](https://github.com/nisgemML/pit-research) | Point-in-time equity research platform in Python: SEC filings with both of their dates, a guard that refuses future data, backtester, risk model, task graph | **4,806 US companies, 2012 to 2026.** A strategy that earns 0.0% a year on honest data shows **+8.0%** when it sees filings too early (95% interval 6.5 to 9.6), with predictions committed first. 310 planted leaks caught, no false alarms on 192 honest features |
+| [**lob-engine**](https://github.com/nisgemML/lob-engine) | Order book and matching engine, C++20 | A hidden hash bug that made one cancel take 3.5 ms. It now takes about 55 ns |
+| [**mpsc-queue**](https://github.com/nisgemML/mpsc-queue) | Queue between threads, C++20 | Its memory ordering is verified with a model checker. Tested on x86 and ARM |
+| [**fpga-itch-parser**](https://github.com/nisgemML/fpga-itch-parser) | Market data decoder in Verilog | Routed for a Lattice FPGA at 137–141 MHz. Not yet run on a board |
+| [**udp-multicast-receiver**](https://github.com/nisgemML/udp-multicast-receiver) | Market data receiver, C++ | Recovers every message with 10% of packets lost |
 
-#### How I work
+## How I work
 
-Every repository documents the bugs I found in my own work, how each was caught, and the test that now pins it. A few that shaped how I test:
+- **I check against an outside source.** One parser passed every test because the tests shared its mistake. It is now checked against bytes typed by hand from the NASDAQ specification.
+- **I write predictions down first,** then publish how they did, including the wrong ones.
+- **I say what isn't proven.** Every timing names the machine it ran on, and every project lists its limits.
 
-- **A test can agree with itself.** An ITCH parser passed every test because its fixtures shared its wrong byte layout. Golden vectors typed by hand from the NASDAQ spec now catch it, and they fail 11 checks against the old parser.
-- **Realistic data can miss the worst case.** A hash bug that made cancels over 60,000× slower survived every correctness test, including a replay of a real exchange day, because none of them built a deep book with consecutive order IDs. The fix is pinned by a structural test (longest probe cluster), not a timing threshold.
-- **Statistics need the same scrutiny as code.** In an earlier [signal study](https://github.com/nisgemML/quant-signal-research), bootstrap intervals at a Bonferroni level, built from 300 resamples, were measurably too narrow. Fixing them reclassified one borderline result from "detectable" to "not". I published that change rather than keep the stronger-looking claim.
-- **Say what isn't proven.** Benchmarks are labelled with the machine they ran on (laptop under WSL2, or a one-vCPU container), and each repo says what is *not* claimed: no FPGA board run, no co-location latency, no claim of a profitable strategy.
-- **A prediction can be right for the wrong reason.** The market-making study predicted TSLA would be the worst stock because its spread would not cover its price moves. Per share, it was the worst. But over one second the spread did cover them, and the loss came from inventory. The pit-research study predicted that averaging seven factors would water down the effect of seeing the future. It made the effect twice as large as predicted.
-
-#### Background
-
-M.S. in Computer Science, Texas A&M University–Commerce · Post-Graduate Certificate in AI/ML, Purdue University. Earlier work spans payments (Worldpay), where I built a C++ serial-comms subsystem called from .NET that removed ~300 ms garbage-collection latency spikes from card-terminal processing.
-
-#### Contact
-
-[LinkedIn](https://www.linkedin.com/in/nishant-gemawat-206969118) · nisgem.ml@gmail.com
+<sub>M.S. Computer Science, Texas A&M University–Commerce · Post-Graduate Certificate in AI/ML, Purdue University</sub>
