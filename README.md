@@ -1,6 +1,6 @@
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/masthead-dark.svg"><img alt="Nishant Gemawat. Trading systems and research, checked against the real market." src="assets/masthead-light.svg" width="100%"></picture></p>
 
-<p align="center"><b>Nishant Gemawat</b> <br>
+<p align="center"><br>
 </a> &nbsp;&nbsp; <a href="mailto:nisgem.ml@gmail.com"><b>nisgem.ml@gmail.com</b></a></p>
 
 <h2><a href="https://github.com/nisgemML/pit-research"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-lead-dark.svg"><img alt="Same strategy, same stocks. One could see the future." src="assets/head-lead-light.svg" width="100%"></picture></a></h2>
