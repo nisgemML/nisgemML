@@ -1,6 +1,6 @@
 ### Nishant Gemawat
 
-Senior software engineer with 14+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley(via TCS). I work in C++, C# and Python on Linux and Windows.
+Senior software engineer with 14+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley (via TCS). I work in C++, C# and Python on Linux and Windows.
 
 The six pinned repositories form one trading pipeline, from bytes on the wire to a research question:
 
@@ -11,10 +11,10 @@ The six pinned repositories form one trading pipeline, from bytes on the wire to
 
 | Repository | What it is | What it has been checked against |
 |---|---|---|
-| [**tick-to-trade**](https://github.com/nisgemML/tick-to-trade) | End-to-end C++ pipeline: MoldUDP64 feed → ITCH 5.0 → matching engine → strategy | **A full NASDAQ main-venue day** (2020-01-30, 423M messages): for AAPL, MSFT and TSLA, every price level of the engine's book equals an independent reference at all 12 checkpoints (52,745 levels, 0 mismatched) |
-| [**lob-engine**](https://github.com/nisgemML/lob-engine) | Limit order book and matching engine: struct-of-arrays levels, AVX2 search, no allocation on the matching path | Fill-by-fill equality with a reference model on 5 × 1M random events under ASan/UBSan/TSan. Found and fixed an order-index collapse: cancel went from **3.5 ms to ~55 ns**, flat to 60,000 live orders |
+| [**tick-to-trade**](https://github.com/nisgemML/tick-to-trade) | End-to-end C++ pipeline: MoldUDP64 feed → ITCH 5.0 → matching engine → strategy | **A full NASDAQ main-venue day** (2020-01-30, 423M messages): the engine trades the same resting order as NASDAQ on **99.76% of 213,331 executions** in AAPL, MSFT and TSLA, and all 503 differences have one identified cause. The rebuilt books equal an independent reference at all 12 checkpoints |
+| [**lob-engine**](https://github.com/nisgemML/lob-engine) | Limit order book and matching engine: struct-of-arrays levels, AVX2 search, no allocation on the matching path | Fill-by-fill equality with a reference model on 5 × 1M random events under ASan/UBSan/TSan. Found and fixed an order-index collapse: cancel went from **3.5 ms to ~55 ns**, flat to 60,000 live orders. A new best price went from **2,968 ns to 30 ns** at 4,000 levels |
 | [**fpga-itch-parser**](https://github.com/nisgemML/fpga-itch-parser) | Synthesizable Verilog ITCH 5.0 decoder | **600,006 checks on real NASDAQ messages** against a third-party parser, 0 failures. 8/8 injected RTL bugs caught. Places and routes on a Lattice ECP5 at 137–141 MHz after two timing fixes (open-source flow, no board) |
-| [**mpsc-queue**](https://github.com/nisgemML/mpsc-queue) | Vyukov MPSC queue with a written memory-model proof | CI on x86-64 **and AArch64**. The seq_cst cost is measured, not assumed (8.8 → 20.6 ns per push). States plainly that the queue is *not* lock-free or linearizable |
+| [**mpsc-queue**](https://github.com/nisgemML/mpsc-queue) | Vyukov MPSC queue with a written memory-model proof | **Model-checked with GenMC** for up to 3 producers and 6 pushes; weakening any required ordering makes it fail. CI on x86-64 **and AArch64**. The seq_cst cost is measured, not assumed (8.8 → 20.6 ns per push). States plainly that the queue is *not* lock-free or linearizable |
 | [**udp-multicast-receiver**](https://github.com/nisgemML/udp-multicast-receiver) | MoldUDP64 receiver: gap detection, retransmit, A/B line arbitration | ITCH layout pinned by test vectors typed from the spec. Detects the kernel silently clamping its receive buffer |
 | [**quant-signal-research**](https://github.com/nisgemML/quant-signal-research) | Pre-registered study of short-horizon BTCUSDT direction on 12 months of 1-minute data | Purged walk-forward validation, lookahead tests, Bonferroni-adjusted intervals. Result: **a detectable signal (AUC 0.521) far below the cost of trading it** (0.15 bps edge vs a 20 bps fee) |
 
