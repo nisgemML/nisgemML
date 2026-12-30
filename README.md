@@ -1,6 +1,6 @@
 ### Nishant Gemawat
 
-Senior software engineer with 14+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley (via TCS). I work in C++, C# and Python on Linux and Windows.
+Senior software engineer with 12+ years of experience, the recent ones in financial services. I'm currently at State Street Alpha Frontier (via TCS). Before that I spent four years at Morgan Stanley (via TCS). I work in C++, C# and Python on Linux and Windows.
 
 Five of the pinned repositories form one trading pipeline, from bytes on the wire to a decision. The sixth, pit-research, is the research side in Python:
 
