@@ -2,7 +2,7 @@
 
 **I build trading and research systems in C++ and Python, and check them against the real thing.**
 
-12+ years in software, 7+ in financial services. Now at State Street Alpha Frontier, before that at Morgan Stanley (both via TCS). New York City area.
+12+ years in software, 8+ in financial services. Now at State Street Alpha Frontier, before that at Morgan Stanley (both via TCS). New York City area.
 
 [**LinkedIn**](https://www.linkedin.com/in/nishant-gemawat-206969118) &nbsp;·&nbsp; [**nisgem.ml@gmail.com**](mailto:nisgem.ml@gmail.com)
 
