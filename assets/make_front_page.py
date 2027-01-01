@@ -132,7 +132,7 @@ def main() -> None:
             "head-lead": headline(["An Engine That Agrees With", "NASDAQ 99.76% of the Time"], 50, 800, c),
             "head-backtest": headline(["Same Strategy, Same", "Stocks. One Could", "See the Future."], 32, 380, c),
             "head-maker": headline(["Market Making Looks", "Easy. Then the", "Price Moves."], 32, 380, c),
-            "head-lob": headline(["The Bug That Took", "3.5 Milliseconds"], 28, 380, c),
+            "head-lob": headline(["My Benchmark Said 50 ns.", "The Market Said 2,000."], 28, 380, c),
             "head-queue": headline(["A Queue Tested by", "a Model Checker"], 28, 380, c),
             "head-fpga": headline(["600,006 Checks,", "No Failures"], 28, 380, c),
             "head-udp": headline(["Drop 10% of Packets,", "Lose Nothing"], 28, 380, c),

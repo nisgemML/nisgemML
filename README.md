@@ -36,9 +36,9 @@ The first second after each trade, from my [market-making study](https://github.
 <tr>
 <td width="50%" valign="top">
 
-<h3><a href="https://github.com/nisgemML/lob-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-lob-dark.svg"><img alt="The bug that took 3.5 milliseconds" src="assets/head-lob-light.svg" width="100%"></picture></a></h3>
+<h3><a href="https://github.com/nisgemML/lob-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-lob-dark.svg"><img alt="My benchmark said 50 ns. The market said 2,000." src="assets/head-lob-light.svg" width="100%"></picture></a></h3>
 
-One cancel was hitting a hidden hash bug. It now takes about 55 ns. The median from order in to fill report out is 309 ns, on a laptop.
+On a real AAPL book, the engine read about 5,000 price levels to learn that one was missing. Since the fix, at 100x market speed, its slowest 1% takes 14 µs, not 2.1 ms. Measured on a laptop.
 
 **[lob-engine](https://github.com/nisgemML/lob-engine)** · Order book, C++20
 
